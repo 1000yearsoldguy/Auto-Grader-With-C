@@ -1,23 +1,39 @@
 # Automatic-Grader
-
-## 🎯 Objective
-The purpose of this assignment is to build an **automatic grading system in C** that:
-- Reads student data from an input file (`marks.txt`).
-- Processes marks for multiple subjects (Bangla, English, Math).
-- Calculates **CGPA** (Cumulative Grade Point Average) based on subject grades.
-- Generates **individual grade sheets** for each student, saved as separate text files named after their student IDs.
+Here’s a complete **README.md** draft tailored for your GitHub repository that contains the `Assignment.c` code and `marks.txt` input file. It explains the purpose, usage, and structure clearly:
 
 ---
 
-## 📂 Input Specification
+# 📝 Automatic Grading System (CGPA Calculator in C)
+
+## 📌 Project Overview
+This project implements an **automatic grading system in C** that:
+- Reads student marks from an input file (`marks.txt`).
+- Calculates **grade points** for each subject based on marks.
+- Computes the **CGPA (Cumulative Grade Point Average)**.
+- Generates **individual grade sheets** as separate text files named after each student’s ID.
+
+It demonstrates practical use of:
+- File handling in C  
+- Structures for organizing student data  
+- Conditional logic for grade point calculation  
+- String manipulation for file naming  
+
+---
+
+## ⚙️ Features
+- Input student marks from a text file.
+- Automatic grade point calculation using a defined scale.
+- CGPA computation for each student.
+- Output stored in **student ID–wise text files**.
+- Modular functions for clarity and reusability.
+
+---
+
+## 📂 Input Format
 - Input file: `marks.txt`
-- Format:
-  - First line: An integer `n` → total number of students.
-  - Next `n` lines: Each line contains:
-    - Student ID (string)
-    - Marks in Bangla (integer)
-    - Marks in English (integer)
-    - Marks in Math (integer)
+- First line: Number of students (`n`)
+- Next `n` lines: Each line contains  
+  `StudentID BanglaMarks EnglishMarks MathMarks`
 
 **Example:**
 ```
@@ -29,55 +45,54 @@ The purpose of this assignment is to build an **automatic grading system in C** 
 
 ---
 
-## 📄 Output Specification
-- For each student, generate a text file named after their **student ID** (e.g., `011234001.txt`).
-- Each file should contain:
-  - Student ID
-  - Marks in Bangla, English, and Math
-  - Grade points for each subject
-  - Final **CGPA**
+## 📄 Output Format
+For each student, a text file named `<StudentID>.txt` is generated containing:
+- Student ID
+- Marks in Bangla, English, and Math
+- Grade points for each subject
+- Final CGPA
 
 **Example Output (`011234001.txt`):**
 ```
-Student ID: 011234001
-Bangla: 75 → Grade Point: 3.0
-English: 82 → Grade Point: 3.5
-Math: 90 → Grade Point: 4.0
-CGPA: 3.5
+Student Id: 011234001
+Bangla: 75 (3.75)
+English: 82 (4.00)
+Math: 90 (4.00)
 ```
 
 ---
 
 ## 🛠️ Implementation Details
-- Code must be written in `assign.c`.
-- A **structure** is provided to store student marks and grade points.
-- Two functions need to be completed:
-  1. **Grade Point Calculation Function**  
-     - Input: Marks (integer)  
-     - Output: Grade Point (float, e.g., 4.0, 3.5, 3.0, etc.)  
-     - Suggested mapping:  
-       - 80–100 → 4.0  
-       - 70–79 → 3.5  
-       - 60–69 → 3.0  
-       - 50–59 → 2.5  
-       - Below 50 → 0.0  
-
-  2. **Gradesheet Generation Function**  
-     - Input: Student structure data  
-     - Output: Individual text file with marks, grade points, and CGPA  
-
-- Use string functions like `strcpy` and `strcat` to handle file naming with student IDs.
+- **Source file:** `Assignment.c`
+- **Structure:** `struct student_marks` stores student ID and marks.
+- **Functions:**
+  - `calc_grade(int mark)` → returns grade point based on marks.
+  - `make_gradesheet(struct student_marks st[])` → generates student-wise grade sheet files.
 
 ---
 
-## ⚙️ Instructions
-1. Write your code in `assign.c`.
-2. Compile using:
-   ```bash
-   gcc -o grading assign.c
-   ```
-3. Run the program:
-   ```bash
-   ./grading
-   ```
-4. The program will read `marks.txt` and generate grade sheets automatically.
+## 🚀 Getting Started
+
+### 1. Compile the Program
+### 2. Run the Program
+### 3. Output
+- The program reads `marks.txt`.
+- Creates separate `.txt` files for each student ID containing their grades and CGPA.
+
+---
+
+## 📂 Repository Structure
+```
+├── Assignment.c   # Source code
+├── Sample input/marks.txt      # Input file with student marks
+└── README.md      # Documentation
+```
+
+---
+
+## 🧑‍💻 Contributing
+Contributions are welcome!  
+1. Fork the repository.  
+2. Create a new branch for your feature or fix.  
+3. Commit with clear messages.  
+4. Open a Pull Request.  
