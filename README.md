@@ -1,4 +1,4 @@
-# Automatic-Grader
+# Auto-Grader-With-C
 Here’s a complete **README.md** draft tailored for your GitHub repository that contains the `Assignment.c` code and `marks.txt` input file. It explains the purpose, usage, and structure clearly:
 
 ---
